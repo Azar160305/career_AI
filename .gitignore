@@ -1,6 +1,7 @@
 .env
-.venv/
 __pycache__/
 *.py[cod]
-resume_history.db
 .streamlit/secrets.toml
+careerai.db
+.venv/
+venv/

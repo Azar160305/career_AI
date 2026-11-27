@@ -1,30 +1,33 @@
-# AI Resume & Career Assistant
+# CareerAI
 
-A local-first Streamlit portfolio application that extracts text from PDF resumes, highlights skills and profile details, suggests career directions and learning areas, and offers a resume-grounded chat experience.
-
-## Features
-
-- PDF text extraction with a friendly message for scanned/image-only files.
-- Lightweight, explainable parsing for contact details, education, skills, projects, certifications and experience.
-- Skill dictionary covering programming, data science, analytics, web, databases and AI.
-- Role-fit scores based on skill overlap, plus practical learning suggestions.
-- Resume Q&A using an optional OpenAI-compatible chat completion API. Without a key, a local rule-based guide responds to common questions.
-- SQLite history saved beside the app. Resume text is included in the local history so past analyses can be reopened.
+**Your AI-Powered Career Assistant** — a local Streamlit app for resume insights, career matching, skill gaps, interview practice, and a personalized learning roadmap.
 
 ## Run locally
 
-Python 3.11 or newer is recommended.
+Use Python 3.11. From this folder:
 
-```powershell
-py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Copy `.env.example` to `.env` and set `OPENAI_API_KEY` to enable live LLM chat and generated interview answers. Resume parsing, analysis, career matching, interview question selection, roadmap, and history work without an API key.
+
+```bash
 streamlit run app.py
 ```
 
-Add your API key to `.env` to enable the hosted LLM. Keep `.env` private; it is ignored by Git. The app does not display or store the API key. No key is needed to explore the local fallback.
+The app stores analysis records in a local SQLite database (`careerai.db`). Uploaded PDF content is processed in memory; the database stores the resume filename, score, extracted insight summary, and skills.
 
-## Notes
+## Features
 
-Resume parsing and role-fit scores are heuristic portfolio features, not a validated hiring assessment. PDFs need selectable text; scanned documents need OCR before upload. The local SQLite database contains uploaded resume-derived text and should be treated as personal data. Delete `resume_history.db` to clear all history.
+- PDF text extraction with clear errors for invalid or empty files.
+- Contact, education, experience, project, certification, and skill extraction.
+- Explainable resume score and role matching based on TF-IDF similarity and skill coverage.
+- Strong, developing, and recommended skills, plus a role-oriented learning roadmap.
+- Context-aware AI chat powered by the OpenAI API when configured.
+- Interview practice, analysis history, and light/dark theme setting.
+
+Career matches and scores are estimates to support exploration, not hiring or career guarantees.
